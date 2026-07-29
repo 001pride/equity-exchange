@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    container_name: exs_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: exs
+      POSTGRES_PASSWORD: exs_dev_pass
+      POSTGRES_DB: exs_trading
+    ports:
+      - "5432:5432"
+    volumes:
+      - exs_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exs -d exs_trading"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    container_name: exs_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - exs_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  exs_postgres_data:
+  exs_redis_data:
