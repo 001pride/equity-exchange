@@ -22,6 +22,9 @@ export const config = {
     port: parseInt(optional("REDIS_PORT", "6379"), 10),
     password: optional("REDIS_PASSWORD", ""),
   },
+  queue: {
+    enabled: optional("QUEUE_ENABLED", "false") === "true",
+  },
   jwt: {
     secret: required("JWT_SECRET"),
     expiry: optional("JWT_EXPIRY", "15m"),

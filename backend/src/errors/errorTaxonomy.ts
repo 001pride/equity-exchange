@@ -49,6 +49,7 @@ export class EXSError extends Error {
     httpStatus: number = 400,
   ) {
     super(message)
+    Object.setPrototypeOf(this, EXSError.prototype)
     this.name = "EXSError"
     this.code = code
     this.details = details

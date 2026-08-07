@@ -1,11 +1,6 @@
-version: "3.9"
-
 services:
   postgres:
     image: postgres:16-alpine
-    dns:
-      - 1.1.1.1
-      - 8.8.8.8
     container_name: exs_postgres
     restart: unless-stopped
     environment:
@@ -24,20 +19,18 @@ services:
 
   redis:
     image: redis:7-alpine
-    dns:
-      - 1.1.1.1
-      - 8.8.8.8
     container_name: exs_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
     volumes:
       - exs_redis_data:/data
+    command: redis-server --save "" --appendonly no
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   exs_postgres_data:

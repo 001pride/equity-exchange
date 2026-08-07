@@ -19,7 +19,9 @@
       "@modules/*": ["./src/modules/*"],
       "@errors/*": ["./src/errors/*"],
       "@config/*": ["./src/config/*"],
-      "@db/*": ["./src/db/*"]
+      "@db/*": ["./src/db/*"],
+      "@websocket/*": ["./src/websocket/*"],
+      "@queue/*": ["./src/queue/*"] 
     }
   },
   "include": ["src/**/*"],

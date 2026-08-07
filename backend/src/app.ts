@@ -9,6 +9,12 @@ import { providerRegistry } from "@providers/ProviderRegistry"
 import { MockAdapter } from "@providers/mock/MockAdapter"
 import { ManualBrokerAdapter } from "@providers/manual/ManualBrokerAdapter"
 import { EXSError } from "@errors/errorTaxonomy"
+import { startOrderWorker } from "@queue/worker"
+import { orderRoutes } from "@modules/orders/order.routes"
+import { instrumentRoutes } from "@modules/instruments/instrument.routes"
+import { portfolioRoutes } from "@modules/portfolio/portfolio.routes"
+import { authRoutes } from "@modules/auth/auth.routes"
+import { accountRoutes } from "@modules/accounts/account.routes"
 
 async function main() {
   const app = Fastify({
@@ -21,15 +27,42 @@ async function main() {
     },
   })
 
+  // global error handler
+
+   app.setErrorHandler((error, _request, reply) => {
+    if (error instanceof EXSError) {
+      return reply.status(error.httpStatus).send(error.toJSON())
+    }
+    app.log.error(error)
+    return reply.status(500).send({
+      error: {
+        code: "UNKNOWN",
+        message: "An unexpected error occurred.",
+      },
+    })
+  })
+
   //  Plugins
   await app.register(fastifyCors, { origin: true })
   await app.register(fastifyJwt, { secret: config.jwt.secret })
   await app.register(fastifyWebsocket)
+  await app.register(orderRoutes)
+  await app.register(instrumentRoutes)
+  await app.register(portfolioRoutes)
+  await app.register(authRoutes)
+  await app.register(accountRoutes)
 
   //  Register providers
   providerRegistry.register("mock", new MockAdapter())
   providerRegistry.register("manual", new ManualBrokerAdapter())
   providerRegistry.setActive(config.provider.active)
+  
+  if (config.queue.enabled) {
+    startOrderWorker()
+    app.log.info("Order worker started")
+  } else {
+    app.log.info("Order worker disabled (QUEUE_ENABLED=false) — orders process directly")
+  }
 
   app.log.info(`Active provider: ${config.provider.active}`)
 
@@ -44,24 +77,15 @@ async function main() {
     }
   })
 
+  app.get("/test-error", async () => {
+    throw new Error("plain test error")
+  })
+
   //  Provider capabilities 
   app.get("/provider/capabilities", async () => {
     return providerRegistry.getActiveCapabilities()
-  })
-
-  //  Global error handler 
-  app.setErrorHandler((error, _request, reply) => {
-    if (error instanceof EXSError) {
-      return reply.status(error.httpStatus).send(error.toJSON())
-    }
-    app.log.error(error)
-    return reply.status(500).send({
-      error: {
-        code: "UNKNOWN",
-        message: "An unexpected error occurred.",
-      },
-    })
-  })
+  }) 
+  
 
   // Start
   try {
