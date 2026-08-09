@@ -15,6 +15,7 @@ import { instrumentRoutes } from "@modules/instruments/instrument.routes"
 import { portfolioRoutes } from "@modules/portfolio/portfolio.routes"
 import { authRoutes } from "@modules/auth/auth.routes"
 import { accountRoutes } from "@modules/accounts/account.routes"
+import { walletRoutes } from "@modules/wallets/wallet.routes"
 
 async function main() {
   const app = Fastify({
@@ -51,6 +52,7 @@ async function main() {
   await app.register(portfolioRoutes)
   await app.register(authRoutes)
   await app.register(accountRoutes)
+  await app.register(walletRoutes)
 
   //  Register providers
   providerRegistry.register("mock", new MockAdapter())

@@ -141,11 +141,15 @@ async function settleWallet(
   const filledValue = result.averageFillPrice! * BigInt(result.filledQuantity)
   const totalFees = result.trades.reduce((sum, t) => sum + t.fee, BigInt(0))
 
-  if (order.side === "BUY") {
+ if (order.side === "BUY") {
+    const originalReservation = order.limitPrice! * BigInt(order.quantity)
+    const remainder = originalReservation - filledValue - totalFees
+
     await prisma.wallet.update({
       where: { id: wallet.id },
       data: {
-        reservedBalance: { decrement: filledValue + totalFees },
+        reservedBalance: { decrement: originalReservation },
+        availableBalance: { increment: remainder > BigInt(0) ? remainder : BigInt(0) },
       },
     })
 

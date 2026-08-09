@@ -30,7 +30,13 @@ export async function authRoutes(app: FastifyInstance) {
     phoneNumber, password, email, firstName, lastName, dateOfBirth,
   })
   const token = await reply.jwtSign({ userId, accountId }, { expiresIn: config.jwt.expiry })
-  return reply.status(201).send({ token, userId, accountId })
+
+  const refreshToken = await reply.jwtSign(
+      { userId, accountId },
+      { expiresIn: config.jwt.refreshExpiry },
+    )
+
+    return reply.status(201).send({ token, refreshToken, userId, accountId })
 })
 
   app.post("/auth/login", async (request, reply) => {
@@ -42,7 +48,51 @@ export async function authRoutes(app: FastifyInstance) {
     const { userId, accountId } = await authService.verifyLogin({ phoneNumber, password })
     const token = await reply.jwtSign({ userId, accountId }, { expiresIn: config.jwt.expiry })
 
-    return reply.send({ token, userId, accountId })
+    const refreshToken = await reply.jwtSign(
+      { userId, accountId },
+      { expiresIn: config.jwt.refreshExpiry },
+    )
+
+    return reply.send({ token, refreshToken, userId, accountId })
+  })
+
+  app.post("/auth/refresh", async (request, reply) => {
+    const { refreshToken } = request.body as { refreshToken: string }
+
+    if (!refreshToken) {
+      throw new EXSError(
+        EXSErrorCode.UNAUTHORIZED,
+        "Refresh token is required.",
+        {},
+        401,
+      )
+    }
+
+    try {
+      // Verify the refresh token using the same JWT secret
+      const decoded = await request.jwtVerify({ onlyCookie: false }) as any
+
+      // Issue a new access token
+      const token = await reply.jwtSign(
+        { userId: decoded.userId, accountId: decoded.accountId },
+        { expiresIn: config.jwt.expiry },
+      )
+
+      // Issue a new refresh token (rolling refresh each use extends the session)
+      const newRefreshToken = await reply.jwtSign(
+        { userId: decoded.userId, accountId: decoded.accountId },
+        { expiresIn: config.jwt.refreshExpiry },
+      )
+
+      return reply.send({ token, refreshToken: newRefreshToken })
+    } catch (err) {
+      throw new EXSError(
+        EXSErrorCode.UNAUTHORIZED,
+        "Invalid or expired refresh token.",
+        {},
+        401,
+      )
+    }
   })
 
   // Temporary — proves the guard works before we wire it into
