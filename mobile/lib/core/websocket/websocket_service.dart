@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/foundation.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
+import '../config/app_config.dart';
 import 'ws_event.dart';
 
 class WebSocketService {
@@ -30,8 +30,7 @@ class WebSocketService {
       StreamController<bool>.broadcast();
 
   WebSocketService({String? wsUrl})
-      : _baseWsUrl = wsUrl ??
-            (kIsWeb ? 'ws://localhost:3000/ws' : 'ws://10.0.2.2:3000/ws');
+      : _baseWsUrl = wsUrl ?? AppConfig.wsUrl;
 
   // ── Public Getters ──────────────────────────────────────────────────────────
 

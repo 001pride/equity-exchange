@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../config/app_config.dart';
 import '../errors/app_error.dart';
 
 class ApiClient {
@@ -9,10 +9,7 @@ class ApiClient {
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
 
   ApiClient({String? baseUrl})
-      : _baseUrl = baseUrl ??
-            (kIsWeb
-                ? 'http://localhost:3000'
-                : 'http://10.0.2.2:3000') {
+      : _baseUrl = baseUrl ?? AppConfig.apiBaseUrl {
     _dio = Dio(BaseOptions(
       baseUrl: _baseUrl,
       connectTimeout: const Duration(seconds: 10),
