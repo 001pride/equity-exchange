@@ -59,3 +59,8 @@ infra/redis-data/
 *.pid
 *.seed
 *.pid.lock
+
+# Archives & Temporary Design Assets
+*.zip
+stitch_design_extracted/
+Design/
