@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio &amp; Holdings - KenteTrade</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb86b",
+                        "outline-variant": "#544434",
+                        "primary-fixed": "#ffdcbc",
+                        "secondary-fixed-dim": "#4fdbcc",
+                        "on-secondary": "#003732",
+                        "tertiary-container": "#87c65d",
+                        "on-surface": "#e6e2df",
+                        "inverse-surface": "#e6e2df",
+                        "secondary": "#4fdbcc",
+                        "surface-container": "#201f1e",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#141312",
+                        "inverse-primary": "#895100",
+                        "surface-variant": "#363433",
+                        "surface": "#141312",
+                        "primary": "#ffc68b",
+                        "tertiary": "#a2e275",
+                        "on-tertiary-fixed-variant": "#235100",
+                        "surface-bright": "#3a3938",
+                        "on-tertiary-container": "#235100",
+                        "on-primary-fixed": "#2c1700",
+                        "surface-container-lowest": "#0f0e0d",
+                        "secondary-fixed": "#70f8e8",
+                        "on-tertiary": "#163800",
+                        "on-primary-fixed-variant": "#683d00",
+                        "tertiary-fixed-dim": "#98d86c",
+                        "on-secondary-container": "#003d37",
+                        "surface-container-highest": "#363433",
+                        "tertiary-fixed": "#b3f585",
+                        "on-secondary-fixed-variant": "#005049",
+                        "background": "#141312",
+                        "on-error": "#690005",
+                        "outline": "#a28d7a",
+                        "surface-container-low": "#1c1b1a",
+                        "primary-container": "#ff9f1c",
+                        "surface-tint": "#ffb86b",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#0a2100",
+                        "inverse-on-surface": "#31302f",
+                        "on-primary-container": "#683c00",
+                        "on-background": "#e6e2df",
+                        "surface-container-high": "#2b2a29",
+                        "on-surface-variant": "#dac2ae",
+                        "on-primary": "#492900",
+                        "secondary-container": "#00b1a3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "container-margin-desktop": "40px",
+                        "gutter": "16px",
+                        "container-margin-mobile": "20px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Be Vietnam Pro"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .blob-1 {
+            background: radial-gradient(circle, rgba(255, 159, 28, 0.15) 0%, rgba(255, 159, 28, 0) 70%);
+        }
+        .blob-2 {
+            background: radial-gradient(circle, rgba(79, 219, 204, 0.1) 0%, rgba(79, 219, 204, 0) 70%);
+        }
+        .blob-3 {
+            background: radial-gradient(circle, rgba(162, 226, 117, 0.1) 0%, rgba(162, 226, 117, 0) 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Background Accents -->
+<div class="fixed top-[-20%] right-[-10%] w-[800px] h-[800px] blob-1 rounded-full blur-[80px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] blob-2 rounded-full blur-[80px] -z-10 pointer-events-none"></div>
+<div class="fixed top-[40%] right-[30%] w-[500px] h-[500px] blob-3 rounded-full blur-[80px] -z-10 pointer-events-none opacity-50"></div>
+<!-- TopAppBar (Hidden on md) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl md:hidden">
+<div class="flex items-center justify-between px-container-margin-mobile py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="relative w-10 h-10 rounded-full overflow-hidden border-2 border-tertiary-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of an African investor looking confidently into the camera, professional yet approachable, wearing modern smart-casual attire. Warm lighting highlights their features, set against a dark charcoal background with subtle orange glowing accents. The mood is trustworthy and vibrant, matching a modern financial app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2PoVjlREmXkcKax2u90cd5HWoSpXBWi14rPPrHUZyCPCdeZXPZWqy4TMg671gl9Zrgiu-5j1U81iwy5BPl11Uz6fk7M5CEF1jHiBS5HCsY_j1GnWPPhJzJlCzqvhTenOoACGiUu7iy1VOGmDKLaT-4_hTu8x3e3IVL6_soztAn_gZRvbXwQzsA_HJyFSAHQOkjITbytm-sWKyZ6WiDsWb3UcXwSVzknf10uFLSD_zzgB7tzU8Jh3b"/>
+</div>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">KenteTrade</h1>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</div>
+</header>
+<!-- Desktop Navigation (Hidden on mobile) -->
+<header class="hidden md:flex fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl">
+<div class="flex items-center justify-between px-container-margin-desktop py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">KenteTrade</h1>
+<nav class="flex items-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Markets</a>
+<a class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1" href="#">Portfolio</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Orders</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Wallet</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="relative w-10 h-10 rounded-full overflow-hidden border-2 border-tertiary-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of an African investor looking confidently into the camera, professional yet approachable, wearing modern smart-casual attire. Warm lighting highlights their features, set against a dark charcoal background with subtle orange glowing accents. The mood is trustworthy and vibrant, matching a modern financial app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUoc_92cBGQ9t7RzMrYTOMEFxLAeeY3JbFVvkZkmpIhDFjaIzgLufsEb7h2atmKUx95lnjZ7Makd1APNbmoZiicLs6QJlXcwrrt_-zUadKFIWnU9eF-nL56WQaNqNIW_GAtqTbGcpUa1oJHfS5mE23uk1XVicRMKH3wxhGbZZWiEL76K-TMWDlCieyUbxQJiogMyr4kZniyLsH9FGTEbJcjny1dPoo-WaxAm9ZArFIU6OWcs7KQ-Ot"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-[90px] pb-[100px] md:pt-[100px] md:pb-12 px-container-margin-mobile md:px-container-margin-desktop max-w-7xl mx-auto min-h-screen flex flex-col gap-section-gap">
+<!-- Net Worth Hero Section -->
+<section class="flex flex-col items-center justify-center py-12 md:py-20 text-center relative z-10">
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/10 to-transparent -z-10 rounded-[40px] blur-2xl"></div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Total Portfolio Net Worth</p>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-6">
+                90,000 <span class="text-primary-fixed-dim">XAF</span>
+</h2>
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 20px;">trending_up</span>
+<span class="font-body-md text-body-md text-tertiary">+1,240 XAF (1.4%)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-2">Today</span>
+</div>
+</section>
+<!-- Holdings Section (Empty State) -->
+<section class="flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Open Holdings</h3>
+<button class="font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">filter_list</span> Filter
+                </button>
+</div>
+<!-- Empty State Card -->
+<div class="flex-1 flex flex-col items-center justify-center bg-surface-container-low/50 backdrop-blur-md rounded-2xl border border-white/5 p-8 md:p-16 text-center shadow-lg min-h-[400px]">
+<div class="w-24 h-24 rounded-full bg-surface-variant/50 flex items-center justify-center mb-6 border border-white/10">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 48px;">inventory_2</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">No stock holdings yet</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mb-8">
+                    Your portfolio is currently empty. Start exploring the markets to find investment opportunities that match your goals.
+                </p>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-body-md text-body-md font-semibold px-8 py-4 rounded-full hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary-container/20 flex items-center gap-2">
+                    Browse Markets
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Hidden on md) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 rounded-t-xl bg-surface-container-low/90 dark:bg-surface-container-low/90 backdrop-blur-lg shadow-lg flex justify-around items-center px-4 pb-4 pt-2 border-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">show_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Markets</span>
+</a>
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-1">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

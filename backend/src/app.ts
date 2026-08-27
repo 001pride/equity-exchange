@@ -4,6 +4,11 @@ import fastifyCors from "@fastify/cors"
 import fastifyJwt from "@fastify/jwt"
 import fastifyWebsocket from "@fastify/websocket"
 
+// BigInt JSON serialization polyfill
+;(BigInt.prototype as any).toJSON = function () {
+  return this.toString()
+}
+
 import { config } from "@config/index"
 import { providerRegistry } from "@providers/ProviderRegistry"
 import { MockAdapter } from "@providers/mock/MockAdapter"

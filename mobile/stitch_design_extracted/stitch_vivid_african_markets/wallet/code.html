@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cash Wallet - KenteTrade</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb86b",
+                        "outline-variant": "#544434",
+                        "primary-fixed": "#ffdcbc",
+                        "secondary-fixed-dim": "#4fdbcc",
+                        "on-secondary": "#003732",
+                        "tertiary-container": "#87c65d",
+                        "on-surface": "#e6e2df",
+                        "inverse-surface": "#e6e2df",
+                        "secondary": "#4fdbcc",
+                        "surface-container": "#201f1e",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#141312",
+                        "inverse-primary": "#895100",
+                        "surface-variant": "#363433",
+                        "surface": "#141312",
+                        "primary": "#ffc68b",
+                        "tertiary": "#a2e275",
+                        "on-tertiary-fixed-variant": "#235100",
+                        "surface-bright": "#3a3938",
+                        "on-tertiary-container": "#235100",
+                        "on-primary-fixed": "#2c1700",
+                        "surface-container-lowest": "#0f0e0d",
+                        "secondary-fixed": "#70f8e8",
+                        "on-tertiary": "#163800",
+                        "on-primary-fixed-variant": "#683d00",
+                        "tertiary-fixed-dim": "#98d86c",
+                        "on-secondary-container": "#003d37",
+                        "surface-container-highest": "#363433",
+                        "tertiary-fixed": "#b3f585",
+                        "on-secondary-fixed-variant": "#005049",
+                        "background": "#141312",
+                        "on-error": "#690005",
+                        "outline": "#a28d7a",
+                        "surface-container-low": "#1c1b1a",
+                        "primary-container": "#ff9f1c",
+                        "surface-tint": "#ffb86b",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#0a2100",
+                        "inverse-on-surface": "#31302f",
+                        "on-primary-container": "#683c00",
+                        "on-background": "#e6e2df",
+                        "surface-container-high": "#2b2a29",
+                        "on-surface-variant": "#dac2ae",
+                        "on-primary": "#492900",
+                        "secondary-container": "#00b1a3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "container-margin-desktop": "40px",
+                        "gutter": "16px",
+                        "container-margin-mobile": "20px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Be Vietnam Pro"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(28, 27, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .organic-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+        .blob-1 {
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: #ffb86b;
+        }
+        .blob-2 {
+            bottom: -20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: #4fdbcc;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden pb-24 md:pb-0 pt-20">
+<!-- Organic Background Blobs -->
+<div class="organic-blob blob-1"></div>
+<div class="organic-blob blob-2"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl">
+<div class="flex items-center justify-between px-container-margin-mobile py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Profile" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-low" data-alt="A small circular user profile picture showing a young African professional smiling in bright studio lighting, creating a warm, modern mood. The image fits a premium financial app aesthetic with dark mode elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz5G9EWc9I0G8MXWOTVIOEzznHC81y4SFrD1s2DqM82lyirYuctF4Lk02VxZ1Kh53VTamS9qnnGzFnr7rKjjc4fC7cBGMQyV9vb-r0hzDEXcCkB3nHUq2qNkyt9OI1TFRiNEcLeIzs_fuInorOE0pAKOPUg2GyTkjG2JVyfHl5WHzpcI4uLQIY7R5wDyukFHK_RDHCOmo7jtw_Rw6CvrKTQBwerW-CYf-3SXCafrwoqjPx8EM-BZxt"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary rounded-full border-2 border-surface"></div>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">KenteTrade</h1>
+</div>
+<!-- Desktop Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Markets</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Portfolio</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Orders</a>
+<a class="font-label-sm text-label-sm text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200" href="#">Wallet</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Profile</a>
+</nav>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-container-margin-mobile md:px-container-margin-desktop py-section-gap">
+<!-- Wallet Overview Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-section-gap">
+<!-- Main Balance Card -->
+<div class="lg:col-span-2 glass-panel rounded-xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-transparent pointer-events-none"></div>
+<div class="relative z-10">
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Available Trading Cash</p>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background">90,000</span>
+<span class="font-headline-md text-headline-md text-primary-fixed-dim">XAF</span>
+</div>
+<div class="inline-flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Total Balance:</p>
+<p class="font-label-sm text-label-sm text-on-surface">124,500 XAF</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col sm:flex-row gap-4 mt-8">
+<button class="flex-1 bg-gradient-to-r from-primary to-primary-fixed-dim text-on-primary font-body-lg text-body-lg font-bold py-4 rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,184,107,0.3)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+                        Deposit MoMo
+                    </button>
+<button class="flex-1 bg-surface-container-high border border-outline-variant/50 text-primary-fixed-dim font-body-lg text-body-lg font-semibold py-4 rounded-lg hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">payments</span>
+                        Withdraw
+                    </button>
+</div>
+</div>
+<!-- Quick Stats / MoMo Banner -->
+<div class="glass-panel rounded-xl p-6 flex flex-col items-center justify-center text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary-container/5 group-hover:bg-secondary-container/10 transition-colors duration-500"></div>
+<div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-4 border border-secondary/20">
+<span class="material-symbols-outlined text-secondary text-3xl">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-2">Instant MoMo</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Deposits are credited instantly, keeping you ready for the market.</p>
+</div>
+</div>
+<!-- Transaction History -->
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim">history</span>
+                Transaction History
+            </h2>
+<div class="glass-panel rounded-xl overflow-hidden">
+<!-- Transaction Item: Withdrawal -->
+<div class="flex items-center justify-between p-4 md:p-6 border-b border-white/5 hover:bg-surface-container-high/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">arrow_upward</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background font-semibold">Withdrawal to Bank</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Oct 24, 2023 • 14:30</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md text-on-background font-semibold">-15,000 XAF</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Completed</p>
+</div>
+</div>
+<!-- Transaction Item: Deposit -->
+<div class="flex items-center justify-between p-4 md:p-6 hover:bg-surface-container-high/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">arrow_downward</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background font-semibold">Deposit via MoMo</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Oct 22, 2023 • 09:15</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md text-tertiary font-semibold">+50,000 XAF</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Completed</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low/90 dark:bg-surface-container-low/90 backdrop-blur-lg border-t border-white/5 rounded-t-xl z-50 shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1">show_chart</span>
+<span class="font-label-sm text-label-sm">Markets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1">pie_chart</span>
+<span class="font-label-sm text-label-sm">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -42,7 +42,7 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
-        title: const Text('Portfolio & Holdings'),
+        title: const Text('Portfolio'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
@@ -88,14 +88,14 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                     ),
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const Text(
                         'Total Portfolio Net Worth',
                         style: TextStyle(
                           color: AppTheme.muted,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -103,7 +103,7 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                         CurrencyFormatter.formatXAF(totalNetWorth),
                         style: const TextStyle(
                           color: AppTheme.onSurface,
-                          fontSize: 28,
+                          fontSize: 34,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -185,15 +185,16 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                       'Open Holdings',
                       style: TextStyle(
                         color: AppTheme.onSurface,
-                        fontSize: 16,
+                        fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Text(
-                      '${portfolio.positions.length} Equities',
-                      style: const TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 12,
+                    TextButton.icon(
+                      onPressed: () {},
+                      icon: const Icon(Icons.filter_list_rounded, size: 18),
+                      label: const Text('Filter'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppTheme.primary,
                       ),
                     ),
                   ],

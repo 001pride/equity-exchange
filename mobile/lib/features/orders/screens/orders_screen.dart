@@ -6,6 +6,7 @@ import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/date_formatter.dart';
+import '../../../core/widgets/app_atmosphere.dart';
 
 class OrdersScreen extends StatefulWidget {
   const OrdersScreen({super.key});
@@ -110,7 +111,8 @@ Future<void> _confirmCancelOrder(BuildContext context, Order order) async {
           ],
         ),
       ),
-      body: RefreshIndicator(
+      body: AppAtmosphere(
+        child: RefreshIndicator(
         color: AppTheme.primary,
         backgroundColor: AppTheme.surface,
         onRefresh: () => orderProvider.fetchOrders(),
@@ -131,6 +133,7 @@ Future<void> _confirmCancelOrder(BuildContext context, Order order) async {
               isOpenTab: false,
             ),
           ],
+        ),
         ),
       ),
     );

@@ -8,6 +8,7 @@ import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/websocket/websocket_service.dart';
+import '../../../core/widgets/app_atmosphere.dart';
 
 class MarketsScreen extends StatefulWidget {
   const MarketsScreen({super.key});
@@ -49,8 +50,9 @@ class _MarketsScreenState extends State<MarketsScreen> {
 
     return Scaffold(
       backgroundColor: AppTheme.background,
-      body: SafeArea(
-        child: RefreshIndicator(
+      body: AppAtmosphere(
+        child: SafeArea(
+          child: RefreshIndicator(
           color: AppTheme.primary,
           backgroundColor: AppTheme.surface,
           onRefresh: () async {
@@ -72,29 +74,18 @@ class _MarketsScreenState extends State<MarketsScreen> {
                     children: [
                       Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 5),
-                            decoration: BoxDecoration(
-                              color: AppTheme.surface,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: AppTheme.primary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            child: const Text(
-                              'EXS',
-                              style: TextStyle(
-                                color: AppTheme.primary,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 13,
-                                letterSpacing: 1.5,
-                              ),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: Image.asset(
+                              'assets/brand/exs_logo.png',
+                              width: 40,
+                              height: 40,
+                              fit: BoxFit.cover,
                             ),
                           ),
                           const SizedBox(width: 10),
                           const Text(
-                            'BVMAC Equities',
+                            'EXS Markets',
                             style: TextStyle(
                               color: AppTheme.onSurface,
                               fontSize: 18,
@@ -253,6 +244,22 @@ class _MarketsScreenState extends State<MarketsScreen> {
                 ),
               ),
 
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 42,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    children: [
+                      _buildMarketChip('All Equities', true),
+                      _buildMarketChip('Financials', false),
+                      _buildMarketChip('Agriculture', false),
+                      _buildMarketChip('Industry', false),
+                    ],
+                  ),
+                ),
+              ),
+
               // Section Title
               SliverToBoxAdapter(
                 child: Padding(
@@ -319,6 +326,28 @@ class _MarketsScreenState extends State<MarketsScreen> {
             ],
           ),
         ),
+      ),
+      ),
+    );
+  }
+
+  Widget _buildMarketChip(String label, bool selected) {
+    return Container(
+      margin: const EdgeInsets.only(right: 8),
+      child: Chip(
+        label: Text(label),
+        labelStyle: TextStyle(
+          color: selected ? AppTheme.onPrimary : AppTheme.onSurface,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+        backgroundColor: selected ? AppTheme.primary : AppTheme.surface,
+        side: BorderSide(
+          color: selected
+              ? AppTheme.primary
+              : Colors.white.withValues(alpha: 0.06),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
       ),
     );
   }

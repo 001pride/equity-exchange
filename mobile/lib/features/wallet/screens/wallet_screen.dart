@@ -5,6 +5,7 @@ import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/date_formatter.dart';
+import '../../../core/widgets/app_atmosphere.dart';
 
 class WalletScreen extends StatefulWidget {
   const WalletScreen({super.key});
@@ -66,7 +67,8 @@ class _WalletScreenState extends State<WalletScreen> {
           ),
         ],
       ),
-      body: SafeArea(
+      body: AppAtmosphere(
+        child: SafeArea(
         child: RefreshIndicator(
           color: AppTheme.primary,
           backgroundColor: AppTheme.surface,
@@ -277,6 +279,7 @@ class _WalletScreenState extends State<WalletScreen> {
               ],
             ),
           ),
+        ),
         ),
       ),
     );

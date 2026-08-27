@@ -5,6 +5,7 @@ import '../providers/auth_provider.dart';
 import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_formatter.dart';
+import '../../../core/widgets/app_atmosphere.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -71,7 +72,8 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Account & Profile'),
       ),
-      body: SafeArea(
+      body: AppAtmosphere(
+        child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           child: Column(
@@ -239,6 +241,7 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 20),
             ],
           ),
+        ),
         ),
       ),
     );

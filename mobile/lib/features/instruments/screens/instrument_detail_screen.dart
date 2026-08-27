@@ -7,6 +7,7 @@ import '../../wallet/providers/wallet_provider.dart';
 import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../../../core/widgets/app_atmosphere.dart';
 
 class InstrumentDetailScreen extends StatefulWidget {
   final String symbol;
@@ -90,7 +91,8 @@ class _InstrumentDetailScreenState extends State<InstrumentDetailScreen> {
           ),
         ],
       ),
-      body: SafeArea(
+      body: AppAtmosphere(
+        child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: Column(
@@ -294,6 +296,7 @@ class _InstrumentDetailScreenState extends State<InstrumentDetailScreen> {
               const SizedBox(height: 90), // Spacing for bottom buttons
             ],
           ),
+        ),
         ),
       ),
       bottomSheet: Container(

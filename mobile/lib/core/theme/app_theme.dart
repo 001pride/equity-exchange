@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // EXS brand colors
-  static const Color primary = Color(0xFF1DB954);      // green
-  static const Color background = Color(0xFF0A0A0A);   // near black
-  static const Color surface = Color(0xFF1A1A1A);      // dark card
-  static const Color onSurface = Color(0xFFFFFFFF);    // white text
-  static const Color muted = Color(0xFF8A8A8A);        // grey text
-  static const Color positive = Color(0xFF1DB954);     // gain — green
-  static const Color negative = Color(0xFFE53935);     // loss — red
+  static const Color primary = Color(0xFFFFA21A);
+  static const Color onPrimary = Color(0xFF492900);
+  static const Color background = Color(0xFF141312);
+  static const Color surface = Color(0xFF201F1E);
+  static const Color surfaceHigh = Color(0xFF2B2A29);
+  static const Color onSurface = Color(0xFFE6E2DF);
+  static const Color muted = Color(0xFFDAC2AE);
+  static const Color secondary = Color(0xFF4FDBCC);
+  static const Color tertiary = Color(0xFFA2E275);
+  static const Color positive = Color(0xFFA2E275);
+  static const Color negative = Color(0xFFFF8A75);
 
   static ThemeData light() {
     return ThemeData(
@@ -17,14 +20,25 @@ class AppTheme {
       scaffoldBackgroundColor: background,
       colorScheme: const ColorScheme.dark(
         primary: primary,
+        onPrimary: Color(0xFF492900),
         surface: surface,
         onSurface: onSurface,
+        secondary: secondary,
+        onSecondary: Color(0xFF003732),
+        tertiary: tertiary,
+        onTertiary: Color(0xFF163800),
+        error: negative,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: background,
         foregroundColor: onSurface,
         elevation: 0,
-        centerTitle: true,
+        centerTitle: false,
+        titleTextStyle: TextStyle(
+          color: onSurface,
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+        ),
       ),
       cardTheme: const CardThemeData(
         color: surface,
@@ -66,7 +80,7 @@ class AppTheme {
           foregroundColor: Colors.black,
           minimumSize: const Size(double.infinity, 52),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(24),
           ),
           textStyle: const TextStyle(
             fontSize: 16,
@@ -76,7 +90,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: surface,
+        fillColor: Color(0xFF191817),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
@@ -90,6 +104,14 @@ class AppTheme {
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 16,
+        ),
+      ),
+      navigationBarTheme: const NavigationBarThemeData(
+        backgroundColor: surface,
+        indicatorColor: primary,
+        elevation: 0,
+        labelTextStyle: WidgetStatePropertyAll(
+          TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
         ),
       ),
     );

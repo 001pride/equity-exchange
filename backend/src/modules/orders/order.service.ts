@@ -284,11 +284,11 @@ export class OrderService {
       )
     }
 
-    return order
+    return this.serializeOrder(order)
   }
 
   async listOrders(accountId: string, status?: string) {
-    return prisma.order.findMany({
+    const orders = await prisma.order.findMany({
       where: {
         accountId,
         ...(status ? { status: status as any } : {}),
@@ -296,6 +296,24 @@ export class OrderService {
       include: { instrument: true, trades: true },
       orderBy: { createdAt: "desc" },
     })
+
+    return orders.map((o) => this.serializeOrder(o))
+  }
+
+  private serializeOrder(order: any) {
+    if (!order) return order
+    return {
+      ...order,
+      limitPrice: order.limitPrice != null ? order.limitPrice.toString() : null,
+      averageFillPrice:
+        order.averageFillPrice != null ? order.averageFillPrice.toString() : null,
+      trades:
+        order.trades?.map((t: any) => ({
+          ...t,
+          price: t.price != null ? t.price.toString() : "0",
+          fee: t.fee != null ? t.fee.toString() : "0",
+        })) ?? [],
+    }
   }
 }
 

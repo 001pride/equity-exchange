@@ -5,6 +5,7 @@ import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/date_formatter.dart';
+import '../../../core/widgets/app_atmosphere.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   final String orderId;
@@ -39,7 +40,8 @@ class OrderDetailScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('${order.instrument?.symbol ?? 'Order'} Receipt'),
       ),
-      body: SafeArea(
+      body: AppAtmosphere(
+        child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Column(
@@ -213,6 +215,7 @@ class OrderDetailScreen extends StatelessWidget {
               ],
             ],
           ),
+        ),
         ),
       ),
     );
