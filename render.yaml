@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: exs-backend
+    env: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: npm install && npm run build && npx prisma migrate deploy
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LOG_LEVEL
+        value: info
+      - key: QUEUE_ENABLED
+        value: "false"
+      - key: ACTIVE_BROKER_PROVIDER
+        value: mock
