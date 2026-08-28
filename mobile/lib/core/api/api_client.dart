@@ -4,7 +4,7 @@ import '../config/app_config.dart';
 import '../errors/app_error.dart';
 
 class ApiClient {
-  final String _baseUrl;
+  final String _baseUrl ;
   late final Dio _dio;
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
 
@@ -14,13 +14,16 @@ class ApiClient {
       baseUrl: _baseUrl,
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
-      headers: {'Content-Type': 'application/json'},
+      headers: {
+                 'Content-Type': 'application/json'
+                 'ngrok-skip-browser-warning': 'true',
+      },
     ));
 
     _dio.interceptors.add(_AuthInterceptor(_dio, _storage));
   }
 
-  // ── Auth ───────────────────────────────────────────────
+  // ── Auth 
 
   Future<Map<String, dynamic>> register(Map<String, dynamic> body) async {
     try {
@@ -100,7 +103,7 @@ class ApiClient {
     }
   }
 
-  // ── Account ────────────────────────────────────────────
+  // ── Account 
 
   Future<Map<String, dynamic>> getMyAccount() async {
     try {
@@ -111,7 +114,7 @@ class ApiClient {
     }
   }
 
-  // ── Instruments ────────────────────────────────────────
+  // ── Instruments 
 
   Future<List<dynamic>> getInstruments() async {
     try {
@@ -149,7 +152,7 @@ class ApiClient {
     }
   }
 
-  // ── Orders ─────────────────────────────────────────────
+  // ── Orders
 
   Future<Map<String, dynamic>> placeOrder(Map<String, dynamic> body) async {
     try {
@@ -262,7 +265,7 @@ class ApiClient {
   }
 }
 
-// ── Auth Interceptor ───────────────────────────────────────────────────────
+// ── Auth Interceptor 
 
 class _AuthInterceptor extends Interceptor {
   final Dio _dio;
